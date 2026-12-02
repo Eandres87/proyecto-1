@@ -9,7 +9,7 @@ window.CONFIG = {
 
   // Número de WhatsApp SOLO con números, con 56 adelante y sin el signo +
   // Ejemplo: +56 9 1234 5678  ->  '56912345678'
-  whatsapp: '569569100707',
+  whatsapp: '56956910707',
 
   // Ubicación
   lugar: 'Casa Pamela',
