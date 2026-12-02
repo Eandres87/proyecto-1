@@ -60,6 +60,12 @@ drop policy if exists "Admin borra disfraces" on public.disfraces;
 create policy "Admin borra disfraces" on public.disfraces
   for delete to authenticated using (public.es_admin());
 
+-- Acceso a la tabla (los proyectos nuevos de Supabase no lo dan solos)
+grant usage on schema public to anon, authenticated;
+grant select on public.disfraces to anon, authenticated;
+grant insert, update, delete on public.disfraces to authenticated;
+grant execute on function public.es_admin() to anon, authenticated;
+
 -- 4. Carpeta pública para las fotos
 insert into storage.buckets (id, name, public)
 values ('fotos', 'fotos', true)
