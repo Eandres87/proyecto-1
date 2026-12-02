@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disfraces Pame en Pama · Combarbalá</title>
+  <meta name="description" content="Venta y arriendo de disfraces en Combarbalá. Mira el catálogo y pide el tuyo por WhatsApp.">
+  <meta name="theme-color" content="#6B21A8">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="./" class="marca">
+        <img src="img/logo.svg" alt="" width="44" height="44">
+        <span><strong>Pame en Pama</strong><small>Disfraces</small></span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#donde">Dónde estamos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="contenedor">
+        <p class="portada__etiqueta">🎭 Venta y arriendo · <span data-ciudad>Combarbalá</span></p>
+        <h1>Disfraces para <span>todas</span> las ocasiones</h1>
+        <p class="portada__texto">Fiestas, actos del colegio, Halloween o Fiestas Patrias. Elige tu disfraz, mira sus accesorios y pídelo por WhatsApp.</p>
+        <div class="portada__botones">
+          <a class="boton boton--primario" href="#catalogo">Ver disfraces</a>
+          <a class="boton boton--whatsapp" data-whatsapp="¡Hola! Quiero consultar por un disfraz 😊" href="#">Escríbenos por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="seccion">
+      <div class="contenedor">
+        <div id="aviso-demo" class="aviso" hidden>
+          <strong>Modo de ejemplo:</strong> estos disfraces son de muestra. Cuando se conecte la base de datos aparecerán los disfraces reales.
+        </div>
+
+        <h2>Catálogo</h2>
+        <div class="filtros">
+          <input type="search" id="buscar" placeholder="Buscar disfraz…" aria-label="Buscar disfraz">
+          <select id="filtro-para" aria-label="Filtrar por público">
+            <option value="">Para todos</option>
+          </select>
+          <label class="casilla">
+            <input type="checkbox" id="solo-disponibles"> Solo disponibles
+          </label>
+        </div>
+        <div id="categorias" class="chips" role="group" aria-label="Categorías"></div>
+
+        <p id="estado-carga" class="estado-carga">Cargando disfraces…</p>
+        <div id="grilla" class="grilla"></div>
+      </div>
+    </section>
+
+    <section id="como-comprar" class="seccion seccion--clara">
+      <div class="contenedor">
+        <h2>¿Cómo comprar o arrendar?</h2>
+        <ol class="pasos">
+          <li>
+            <span class="pasos__icono">👀</span>
+            <h3>Elige tu disfraz</h3>
+            <p>Revisa el catálogo, las fotos, la talla y los accesorios que incluye.</p>
+          </li>
+          <li>
+            <span class="pasos__icono">💬</span>
+            <h3>Escríbenos por WhatsApp</h3>
+            <p>Toca <em>“Quiero arrendarlo”</em> o <em>“Quiero comprarlo”</em> y te confirmamos si está disponible.</p>
+          </li>
+          <li>
+            <span class="pasos__icono">💵</span>
+            <h3>Retira y paga</h3>
+            <p>Retíralo en <strong data-lugar>Casa Pamela</strong>. El pago es en <strong data-pago>efectivo</strong> al momento de retirar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="donde" class="seccion">
+      <div class="contenedor donde">
+        <div>
+          <h2>Dónde estamos</h2>
+          <p class="donde__lugar"><strong data-lugar>Casa Pamela</strong><br><span data-ciudad>Combarbalá</span>, Región de Coquimbo</p>
+          <p>En Google Maps búscanos como <strong>“<span data-lugar>Casa Pamela</span>”</strong>.</p>
+          <div class="donde__botones">
+            <a id="abrir-maps" class="boton boton--primario" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="boton boton--whatsapp" data-whatsapp="¡Hola! ¿A qué hora puedo ir a ver los disfraces?" href="#">Consultar horario</a>
+          </div>
+        </div>
+        <div class="mapa">
+          <iframe id="mapa" title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <img src="img/logo.svg" alt="" width="36" height="36">
+      <p><strong>Disfraces Pame en Pama</strong> · <span data-ciudad>Combarbalá</span></p>
+      <p class="pie__admin"><a href="admin.html">Acceso administradora</a></p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-flotante" data-whatsapp="¡Hola! Quiero consultar por un disfraz 😊" href="#" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.5 2 2 6.1 2 11.2c0 2.6 1.2 5 3.2 6.7L4.5 22l4.2-2.1c1 .3 2.1.4 3.3.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2Zm-3.5 7.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.4.5c-.1.2-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.5-.6c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.4.3.7-.2.9-1 1.6-2 1.6-2.9-.4-5.5-3-5.9-5.9 0-.5.2-1 .6-1.3Z"/></svg>
+  </a>
+
+  <dialog id="detalle" class="detalle">
+    <button class="detalle__cerrar" type="button" aria-label="Cerrar">×</button>
+    <div id="detalle-contenido"></div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>
