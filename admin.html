@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel · Pame en Pama</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#6B21A8">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="admin">
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="./" class="marca">
+        <img src="img/logo.svg" alt="" width="44" height="44">
+        <span><strong>Pame en Pama</strong><small>Panel de la tienda</small></span>
+      </a>
+      <button id="salir" class="boton boton--chico boton--borde" type="button" hidden>Salir</button>
+    </div>
+  </header>
+
+  <main class="contenedor admin__main">
+    <!-- Sin base de datos conectada -->
+    <section id="sin-config" class="caja" hidden>
+      <h1>Falta conectar la base de datos</h1>
+      <p>Para que puedas subir disfraces, primero hay que conectar Supabase. Sigue la guía del archivo <strong>README</strong> del proyecto (pasos 1 al 5).</p>
+      <p><a class="boton boton--primario" href="./">Ver la página de ejemplo</a></p>
+    </section>
+
+    <!-- Inicio de sesión -->
+    <section id="login" class="caja caja--angosta" hidden>
+      <h1>¡Hola, Pame! 👋</h1>
+      <p>Entra con tu correo y contraseña para administrar tus disfraces.</p>
+      <form id="form-login" class="formulario">
+        <label>Correo
+          <input type="email" id="login-email" autocomplete="email" required>
+        </label>
+        <label>Contraseña
+          <input type="password" id="login-clave" autocomplete="current-password" required>
+        </label>
+        <button class="boton boton--primario boton--ancho" type="submit">Entrar</button>
+        <p id="login-error" class="mensaje mensaje--error" hidden></p>
+      </form>
+    </section>
+
+    <!-- Lista de disfraces -->
+    <section id="panel" hidden>
+      <div class="panel__titulo">
+        <h1>Mis disfraces</h1>
+        <button id="nuevo" class="boton boton--primario" type="button">＋ Agregar disfraz</button>
+      </div>
+      <p id="mensaje-panel" class="mensaje" hidden></p>
+      <p id="lista-vacia" class="estado-carga" hidden>Aún no tienes disfraces. Toca <strong>“＋ Agregar disfraz”</strong> para subir el primero.</p>
+      <div id="lista" class="lista-admin"></div>
+    </section>
+
+    <!-- Formulario agregar / editar -->
+    <section id="editor" class="caja" hidden>
+      <h1 id="editor-titulo">Nuevo disfraz</h1>
+      <form id="form-disfraz" class="formulario">
+        <fieldset>
+          <legend>Fotos</legend>
+          <div id="fotos-vista" class="fotos-vista"></div>
+          <label class="boton boton--borde boton--ancho subir-foto">
+            📷 Tomar o elegir fotos
+            <input type="file" id="fotos-input" accept="image/*" multiple hidden>
+          </label>
+          <p class="ayuda">Puedes subir varias. La primera será la foto principal.</p>
+        </fieldset>
+
+        <label>Nombre del disfraz *
+          <input type="text" id="f-nombre" required maxlength="80" placeholder="Ej: Hombre Araña">
+        </label>
+
+        <div class="formulario__fila">
+          <label>Tipo de disfraz
+            <select id="f-categoria"></select>
+          </label>
+          <label>Para
+            <select id="f-para"></select>
+          </label>
+        </div>
+
+        <label>Tallas
+          <input type="text" id="f-tallas" maxlength="60" placeholder="Ej: 4, 6 y 8 años  ·  M y L">
+        </label>
+
+        <label>Accesorios que incluye
+          <textarea id="f-accesorios" rows="4" placeholder="Escribe uno por línea:&#10;Máscara&#10;Capa&#10;Guantes"></textarea>
+        </label>
+
+        <div class="formulario__fila">
+          <label>Precio de arriendo ($)
+            <input type="number" id="f-arriendo" min="0" step="100" inputmode="numeric" placeholder="Ej: 6000">
+          </label>
+          <label>Precio de venta ($)
+            <input type="number" id="f-venta" min="0" step="100" inputmode="numeric" placeholder="Ej: 18000">
+          </label>
+        </div>
+        <p class="ayuda">Deja vacío el precio si no lo arriendas o no lo vendes.</p>
+
+        <label>Estado
+          <select id="f-estado"></select>
+        </label>
+
+        <label>Descripción (opcional)
+          <textarea id="f-descripcion" rows="3" maxlength="500" placeholder="Ej: Ideal para actos del colegio."></textarea>
+        </label>
+
+        <p id="mensaje-editor" class="mensaje" hidden></p>
+        <div class="formulario__botones">
+          <button id="cancelar" class="boton boton--borde" type="button">Cancelar</button>
+          <button id="guardar" class="boton boton--primario" type="submit">Guardar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
