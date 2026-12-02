@@ -22,6 +22,6 @@ window.CONFIG = {
   // Datos de Supabase (la base de datos donde se guardan disfraces y fotos).
   // Mientras estén vacíos, la página muestra disfraces de ejemplo.
   // Se obtienen en Supabase: Project Settings -> API.
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://vyduaxgnqvstxlktykic.supabase.co',
+  supabaseAnonKey: 'sb_publishable_Ip1Oo7vx85Rj-9Ye8z3SIg_7rWzicbI',
 };
