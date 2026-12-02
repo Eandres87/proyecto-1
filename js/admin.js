@@ -293,7 +293,10 @@
 
   function traducirError(err) {
     const texto = `${err?.message || ''} ${err?.code || ''}`.toLowerCase();
-    if (texto.includes('row-level security') || texto.includes('42501') || texto.includes('unauthorized')) {
+    if (texto.includes('permission denied')) {
+      return `La base de datos no da acceso a la tabla. Revisa que se hayan ejecutado las líneas "grant" del paso 2 de la guía. (${err.message})`;
+    }
+    if (texto.includes('row-level security') || texto.includes('unauthorized')) {
       return 'Tu correo no tiene permiso para modificar la tienda. Revisa que esté en la lista de administradores (paso 2 de la guía).';
     }
     if (texto.includes('failed to fetch') || texto.includes('network')) {
